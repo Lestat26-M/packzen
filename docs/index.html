@@ -3,101 +3,253 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Packzen — Privacy Policy</title>
+  <title>Packzen — Packing Checklist for Every Trip</title>
+  <meta name="description" content="Packzen is the calm way to pack: ready-made packing lists, categories and quantities, trip reminders and widgets. Free, offline, no account, no tracking." />
+  <meta name="apple-itunes-app" content="app-id=6791082560" />
+  <meta property="og:title" content="Packzen — Pack calm. Forget nothing." />
+  <meta property="og:description" content="Smart packing lists for every trip. Free, offline and private." />
+  <meta property="og:image" content="https://lestat26-m.github.io/packzen/assets/og.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <style>
     :root {
       --accent: #2E9E61;
+      --accent-dark: #125C38;
       --text: #1c1c1e;
-      --muted: #6b6b70;
-      --bg: #ffffff;
-      --card: #f4f6f4;
+      --muted: #5f6368;
+      --bg: #fbfaf7;
+      --card: #ffffff;
+      --line: #ebe8e1;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
       background: var(--bg);
-      line-height: 1.65;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
-    header { text-align: center; margin-bottom: 40px; }
-    .logo {
-      width: 72px; height: 72px; border-radius: 18px;
-      background: var(--card); display: inline-flex; align-items: center; justify-content: center;
-      font-size: 36px; margin-bottom: 16px;
+    a { color: var(--accent-dark); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Üst bar */
+    header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; color: var(--text); }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; }
+    .langs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .langs button {
+      border: 1px solid var(--line); background: var(--card); color: var(--muted);
+      font: inherit; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; cursor: pointer;
     }
-    h1 { font-size: 28px; margin: 0 0 4px; }
-    .sub { color: var(--muted); font-size: 15px; }
-    h2 { font-size: 19px; margin: 36px 0 10px; color: var(--accent); }
-    p, li { font-size: 16px; color: var(--text); }
-    ul { padding-left: 20px; }
-    a { color: var(--accent); }
-    .card {
-      background: var(--card); border-radius: 14px; padding: 18px 20px; margin-top: 12px;
+    .langs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 40px 0 72px; }
+    .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 18px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p.lead { font-size: 20px; color: var(--muted); margin: 0 0 30px; max-width: 30ch; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 12px; background: #000; color: #fff; text-decoration: none;
+      padding: 14px 24px; border-radius: 14px; font-weight: 600; font-size: 17px;
     }
-    footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 14px; }
+    .cta svg { width: 22px; height: 22px; fill: #fff; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip { font-size: 14px; color: var(--accent-dark); background: #e7f3ec; padding: 6px 12px; border-radius: 999px; }
+    .hero-img { border-radius: 28px; width: 100%; height: auto; box-shadow: 0 30px 60px -30px rgba(18, 92, 56, 0.45); }
+
+    /* Ekran görüntüleri */
+    section h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
+    section p.sub { text-align: center; color: var(--muted); margin: 0 auto 36px; max-width: 52ch; }
+    .shots { display: flex; gap: 18px; overflow-x: auto; padding: 8px 4px 24px; scroll-snap-type: x mandatory; }
+    .shots img { flex: 0 0 auto; width: 230px; height: auto; border-radius: 22px; scroll-snap-align: center; box-shadow: 0 16px 30px -18px rgba(0,0,0,.35); }
+    @media (min-width: 1100px) { .shots { justify-content: center; overflow: visible; } }
+
+    /* Özellikler */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 8px 0 80px; }
+    .feature { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .feature .ico { font-size: 26px; }
+    .feature h3 { margin: 10px 0 6px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Gizlilik bandı */
+    .privacy { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; border-radius: 28px; padding: 44px; text-align: center; margin-bottom: 72px; }
+    .privacy h2 { color: #fff; }
+    .privacy p { color: rgba(255,255,255,.9); max-width: 56ch; margin: 0 auto 26px; }
+    .privacy .cta { background: #fff; color: var(--accent-dark); }
+    .privacy .cta svg { fill: var(--accent-dark); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 16px; gap: 32px; }
+      .hero-img { order: -1; max-height: 460px; object-fit: cover; }
+      .features { grid-template-columns: 1fr; }
+      .privacy { padding: 32px 22px; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="logo">🧳</div>
-      <h1>Packzen — Privacy Policy</h1>
-      <p class="sub">Last updated: June 16, 2026</p>
+    <header class="top">
+      <a class="brand" href="#"><img src="assets/icon.png" alt="" />Packzen</a>
+      <nav class="langs" aria-label="Language">
+        <button data-lang="en">EN</button><button data-lang="tr">TR</button><button data-lang="de">DE</button><button data-lang="es">ES</button><button data-lang="it">IT</button>
+      </nav>
     </header>
 
-    <p>
-      This Privacy Policy explains how <strong>Packzen</strong> ("the app", "we", "us")
-      handles your information. We built Packzen with privacy as a core principle:
-      the app works entirely on your device and does not collect, transmit, or sell any
-      personal data.
-    </p>
+    <main>
+      <section class="hero">
+        <div>
+          <h1 data-i18n-html="hero_title"></h1>
+          <p class="lead" data-i18n="hero_lead"></p>
+          <a class="cta" href="https://apps.apple.com/app/id6791082560" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>
+            <span data-i18n="cta"></span>
+          </a>
+          <div class="chips">
+            <span class="chip" data-i18n="chip1"></span>
+            <span class="chip" data-i18n="chip2"></span>
+            <span class="chip" data-i18n="chip3"></span>
+          </div>
+        </div>
+        <img class="hero-img" src="assets/hero.jpg" width="1100" height="1375" alt="" />
+      </section>
 
-    <h2>1. Information We Collect</h2>
-    <p><strong>We do not collect any personal information.</strong> Packzen has no user accounts,
-       no sign-in, and no servers of our own.</p>
-    <ul>
-      <li>The checklists, items, list names, and dates you create are stored
-          <strong>locally on your device only</strong>.</li>
-      <li>We do not use analytics, advertising, tracking, or third-party SDKs.</li>
-      <li>We do not access your contacts, location, photos, microphone, or camera.</li>
-    </ul>
+      <section>
+        <h2 data-i18n="shots_title"></h2>
+        <p class="sub" data-i18n="shots_sub"></p>
+        <div class="shots" id="shots"></div>
+      </section>
 
-    <h2>2. How Your Data Is Stored</h2>
-    <p>All app data is saved on your device using Apple's on-device storage (SwiftData).
-       It never leaves your device through Packzen. If you have iCloud device backups
-       enabled, your data may be included in your own Apple backup, which is governed by
-       <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>, not ours.</p>
+      <section class="features" aria-label="Features">
+        <div class="feature"><div class="ico">🧳</div><h3 data-i18n="f1_t"></h3><p data-i18n="f1_d"></p></div>
+        <div class="feature"><div class="ico">🗂️</div><h3 data-i18n="f2_t"></h3><p data-i18n="f2_d"></p></div>
+        <div class="feature"><div class="ico">🔔</div><h3 data-i18n="f3_t"></h3><p data-i18n="f3_d"></p></div>
+        <div class="feature"><div class="ico">📱</div><h3 data-i18n="f4_t"></h3><p data-i18n="f4_d"></p></div>
+        <div class="feature"><div class="ico">✏️</div><h3 data-i18n="f5_t"></h3><p data-i18n="f5_d"></p></div>
+        <div class="feature"><div class="ico">🎉</div><h3 data-i18n="f6_t"></h3><p data-i18n="f6_d"></p></div>
+      </section>
 
-    <h2>3. Data Sharing</h2>
-    <p>We do not share, sell, rent, or transfer any data to third parties, because we never
-       collect it in the first place.</p>
-
-    <h2>4. Deleting Your Data</h2>
-    <p>You are in full control of your data:</p>
-    <ul>
-      <li>Delete individual items or entire lists inside the app at any time.</li>
-      <li>Deleting (uninstalling) the app removes all of its locally stored data permanently.</li>
-    </ul>
-
-    <h2>5. Children's Privacy</h2>
-    <p>Packzen does not knowingly collect any data from anyone, including children under 13.
-       The app contains no ads and no data collection.</p>
-
-    <h2>6. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be reflected on
-       this page with an updated "Last updated" date.</p>
-
-    <h2>7. Contact</h2>
-    <div class="card">
-      <p style="margin:0">If you have any questions about this Privacy Policy, contact us at:<br>
-      <a href="mailto:zgoktugyenisen@gmail.com">zgoktugyenisen@gmail.com</a></p>
-    </div>
+      <section class="privacy">
+        <h2 data-i18n="priv_t"></h2>
+        <p data-i18n="priv_d"></p>
+        <a class="cta" href="https://apps.apple.com/app/id6791082560" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.52zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>
+          <span data-i18n="cta"></span>
+        </a>
+      </section>
+    </main>
 
     <footer>
-      © 2026 Packzen. All rights reserved.
+      <span>© 2026 Packzen</span>
+      <span><a href="privacy-policy.html" data-i18n="privacy_link"></a> · <a href="mailto:zgoktugyenisen@gmail.com" data-i18n="contact"></a></span>
     </footer>
   </div>
+
+  <script>
+    const T = {
+      en: {
+        hero_title: 'Pack calm.<br><span>Forget nothing.</span>',
+        hero_lead: 'Smart packing lists for every trip: ready-made templates, categories, reminders and widgets.',
+        cta: 'Download on the App Store',
+        chip1: 'Free', chip2: 'Works offline', chip3: 'No account, no tracking',
+        shots_title: 'Everything you need, nothing you don’t',
+        shots_sub: 'A calm, simple checklist that fills up to 100% as you pack.',
+        f1_t: '10 ready-made templates', f1_d: 'Gym bag, weekend getaway, business trip, beach, ski, camping, travelling with baby, hospital bag, festival and long flight.',
+        f2_t: 'Categories & quantities', f2_d: 'Type “3x T-shirt” and items are grouped into clothing, toiletries, electronics, documents and more.',
+        f3_t: 'Trip reminders', f3_d: 'A gentle nudge the evening before and the morning of your trip, only if something is still unpacked.',
+        f4_t: 'Widgets', f4_d: 'See the countdown and progress of your next trip on your Home Screen and Lock Screen.',
+        f5_t: 'Your lists, your way', f5_d: 'Edit, reorder and duplicate lists, save your own templates and undo accidental deletes.',
+        f6_t: 'A little celebration', f6_d: 'When everything is packed, Packzen celebrates with you.',
+        priv_t: 'Private by design', priv_d: 'Packzen works fully offline. Your lists stay on your device: no account, no sign-in, no tracking and no ads.',
+        privacy_link: 'Privacy Policy', contact: 'Contact'
+      },
+      tr: {
+        hero_title: 'Stressiz hazırlan.<br><span>Hiçbir şeyi unutma.</span>',
+        hero_lead: 'Her yolculuk için akıllı valiz listeleri: hazır şablonlar, kategoriler, hatırlatıcılar ve widget’lar.',
+        cta: 'App Store’dan indir',
+        chip1: 'Ücretsiz', chip2: 'Çevrimdışı çalışır', chip3: 'Hesap yok, takip yok',
+        shots_title: 'İhtiyacın olan her şey, fazlası değil',
+        shots_sub: 'Sen topladıkça %100’e doğru dolan sade ve sakin bir kontrol listesi.',
+        f1_t: '12 hazır şablon', f1_d: 'Spor çantası, haftasonu tatili, iş seyahati, plaj, kayak, kamp, bebekle seyahat, doğum çantası, festival, uzun uçuş, askerlik ve umre çantası.',
+        f2_t: 'Kategoriler ve adetler', f2_d: '“3x Tişört” yaz; maddeler giyim, kişisel bakım, elektronik, belgeler gibi başlıklar altında toplansın.',
+        f3_t: 'Seyahat hatırlatıcıları', f3_d: 'Eksik madde kalırsa yolculuktan bir gün önce akşam ve o sabah nazikçe hatırlatır.',
+        f4_t: 'Widget’lar', f4_d: 'Sıradaki seyahatinin geri sayımını ve hazırlık durumunu ana ekranda ve kilit ekranında gör.',
+        f5_t: 'Listeler senin elinde', f5_d: 'Listeleri düzenle, sırala, kopyala; kendi şablonlarını kaydet, yanlışlıkla sildiğini geri al.',
+        f6_t: 'Küçük bir kutlama', f6_d: 'Her şey hazır olduğunda Packzen seninle birlikte kutlar.',
+        priv_t: 'Gizlilik önce gelir', priv_d: 'Packzen tamamen çevrimdışı çalışır. Listelerin cihazında kalır: hesap yok, giriş yok, takip yok, reklam yok.',
+        privacy_link: 'Gizlilik Politikası', contact: 'İletişim'
+      },
+      de: {
+        hero_title: 'Entspannt packen.<br><span>Nichts vergessen.</span>',
+        hero_lead: 'Smarte Packlisten für jede Reise: fertige Vorlagen, Kategorien, Erinnerungen und Widgets.',
+        cta: 'Im App Store laden',
+        chip1: 'Kostenlos', chip2: 'Funktioniert offline', chip3: 'Kein Konto, kein Tracking',
+        shots_title: 'Alles, was du brauchst – mehr nicht',
+        shots_sub: 'Eine ruhige, einfache Checkliste, die sich beim Packen bis 100 % füllt.',
+        f1_t: '10 fertige Vorlagen', f1_d: 'Sporttasche, Wochenendtrip, Geschäftsreise, Strand, Ski, Camping, Reisen mit Baby, Kliniktasche, Festival und Langstreckenflug.',
+        f2_t: 'Kategorien & Mengen', f2_d: 'Tippe „3x T-Shirt“ – Einträge werden nach Kleidung, Körperpflege, Elektronik, Dokumente und mehr gruppiert.',
+        f3_t: 'Reise-Erinnerungen', f3_d: 'Ein sanfter Hinweis am Vorabend und am Morgen der Abreise – nur wenn noch etwas fehlt.',
+        f4_t: 'Widgets', f4_d: 'Countdown und Packfortschritt deiner nächsten Reise auf dem Home- und Sperrbildschirm.',
+        f5_t: 'Deine Listen, dein Stil', f5_d: 'Listen bearbeiten, sortieren und duplizieren, eigene Vorlagen sichern und Löschen widerrufen.',
+        f6_t: 'Eine kleine Feier', f6_d: 'Wenn alles gepackt ist, feiert Packzen mit dir.',
+        priv_t: 'Privatsphäre zuerst', priv_d: 'Packzen funktioniert komplett offline. Deine Listen bleiben auf deinem Gerät: kein Konto, keine Anmeldung, kein Tracking, keine Werbung.',
+        privacy_link: 'Datenschutz', contact: 'Kontakt'
+      },
+      es: {
+        hero_title: 'Sin estrés.<br><span>Sin olvidos.</span>',
+        hero_lead: 'Listas de equipaje inteligentes para cada viaje: plantillas, categorías, recordatorios y widgets.',
+        cta: 'Descargar en el App Store',
+        chip1: 'Gratis', chip2: 'Funciona sin conexión', chip3: 'Sin cuenta ni rastreo',
+        shots_title: 'Todo lo que necesitas, nada más',
+        shots_sub: 'Una lista sencilla y tranquila que se llena hasta el 100 % mientras haces la maleta.',
+        f1_t: '10 plantillas listas para usar', f1_d: 'Bolsa de deporte, escapada de fin de semana, viaje de trabajo, playa, esquí, acampada, viajar con bebé, bolsa del hospital, festival y vuelo largo.',
+        f2_t: 'Categorías y cantidades', f2_d: 'Escribe “3x Camiseta” y los artículos se agrupan en ropa, aseo personal, electrónica, documentos y más.',
+        f3_t: 'Recordatorios de viaje', f3_d: 'Un aviso la noche anterior y la mañana del viaje, solo si aún falta algo.',
+        f4_t: 'Widgets', f4_d: 'La cuenta atrás y el progreso de tu próximo viaje en la pantalla de inicio y en la pantalla bloqueada.',
+        f5_t: 'Tus listas, a tu manera', f5_d: 'Edita, reordena y duplica listas, guarda tus plantillas y deshaz borrados accidentales.',
+        f6_t: 'Una pequeña celebración', f6_d: 'Cuando todo está listo, Packzen lo celebra contigo.',
+        priv_t: 'Privacidad ante todo', priv_d: 'Packzen funciona sin conexión. Tus listas se quedan en tu dispositivo: sin cuenta, sin registro, sin rastreo y sin anuncios.',
+        privacy_link: 'Política de privacidad', contact: 'Contacto'
+      },
+      it: {
+        hero_title: 'Valigia pronta,<br><span>zero pensieri.</span>',
+        hero_lead: 'Liste intelligenti per ogni viaggio: modelli pronti, categorie, promemoria e widget.',
+        cta: 'Scarica su App Store',
+        chip1: 'Gratis', chip2: 'Funziona offline', chip3: 'Nessun account, nessun tracciamento',
+        shots_title: 'Tutto ciò che serve, niente di più',
+        shots_sub: 'Una lista semplice e rilassante che arriva al 100% mentre prepari la valigia.',
+        f1_t: '10 modelli pronti all’uso', f1_d: 'Borsa da palestra, weekend fuori, viaggio di lavoro, mare, settimana bianca, campeggio, viaggio con il bebè, borsa per il parto, festival e volo lungo.',
+        f2_t: 'Categorie e quantità', f2_d: 'Scrivi “3x Maglietta” e gli elementi vengono raggruppati in abbigliamento, igiene personale, elettronica, documenti e altro.',
+        f3_t: 'Promemoria di viaggio', f3_d: 'Un avviso la sera prima e la mattina della partenza, solo se manca ancora qualcosa.',
+        f4_t: 'Widget', f4_d: 'Conto alla rovescia e avanzamento del prossimo viaggio nella schermata Home e di blocco.',
+        f5_t: 'Le tue liste, a modo tuo', f5_d: 'Modifica, riordina e duplica le liste, salva i tuoi modelli e annulla le eliminazioni accidentali.',
+        f6_t: 'Una piccola festa', f6_d: 'Quando hai preparato tutto, Packzen festeggia con te.',
+        priv_t: 'Privacy prima di tutto', priv_d: 'Packzen funziona completamente offline. Le tue liste restano sul dispositivo: nessun account, nessun accesso, nessun tracciamento, nessuna pubblicità.',
+        privacy_link: 'Privacy', contact: 'Contatti'
+      }
+    };
+    const SHOTS = ['01_home', '02_detail', '03_reminders', '04_templates', '05_done'];
+
+    function setLang(lang) {
+      if (!T[lang]) lang = 'en';
+      const t = T[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
+      document.title = 'Packzen — ' + t.hero_title.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      document.getElementById('shots').innerHTML = SHOTS
+        .map(s => `<img src="assets/shots/${lang}/${s}.jpg" width="560" height="1214" loading="lazy" alt="">`).join('');
+      document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+      try { localStorage.setItem('pz_lang', lang); } catch (e) {}
+    }
+    document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    const saved = (() => { try { return localStorage.getItem('pz_lang'); } catch (e) { return null; } })();
+    const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    setLang(new URLSearchParams(location.search).get('lang') || saved || browser);
+  </script>
 </body>
 </html>
